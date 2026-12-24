@@ -1,0 +1,19 @@
+// node src/brand.cjs -> kanal/profil.png (800x800), kanal/kapak.png (2560x1440; yazılar orta 1546x423 güvenli alanda)
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..');
+(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
+  const g = await b.newPage({ viewport: { width: 1080, height: 1240 }, deviceScaleFactor: 2 }), ep = JSON.parse(fs.readFileSync(root + '/episodes/01-rahibe-teresa.json'));
+  await g.goto('file://' + __dirname + '/template.html'); await g.evaluate(e => init(e), ep);
+  const shot = async v => { await g.evaluate(v => { drawGlobe({ view: [v, v] }, 0, 1); document.querySelectorAll('#shade,#cap,#badge,#panel,#dots').forEach(e => e.style.display = 'none'); }, v); return 'data:image/png;base64,' + (await g.screenshot()).toString('base64'); };
+  const globe = await shot([32, 32, 500]);
+  const css = `@font-face{font-family:Anton;src:url(fonts/anton-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA}@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0131}@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-700-normal.woff2);unicode-range:U+0100-02BA}@font-face{font-family:Inter;src:url(fonts/inter-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0131}*{margin:0}body{overflow:hidden;position:relative;background:#03050a}`;
+  const ring = (c, r, w) => [0, 1, 2, 3].map(i => { const a = (i * 90 - 90 + 7) * Math.PI / 180, z = (i * 90 - 7) * Math.PI / 180; return `<path d="M${c + r * Math.cos(a)} ${c + r * Math.sin(a)} A${r} ${r} 0 0 1 ${c + r * Math.cos(z)} ${c + r * Math.sin(z)}" fill="none" stroke="${i == 3 ? '#e8743b' : '#ffd27a'}" stroke-width="${w}"/>`; }).join('');
+  const mark = s => `<svg width="${s}" height="${s}" viewBox="0 0 800 800" style="display:block"><defs><clipPath id="c"><circle cx="400" cy="400" r="300"/></clipPath></defs><g clip-path="url(#c)"><rect width="800" height="800" fill="#12294f"/><image href="${globe}" x="76" y="28" width="648" height="744" /><rect width="800" height="800" fill="#0a1a38" opacity=".42"/></g>${ring(400, 338, 40)}<text x="400" y="578" text-anchor="middle" font-family="Anton" font-size="430" fill="#fff8ea" stroke="#0a1a38" stroke-width="22" paint-order="stroke">4</text></svg>`;
+  const make = async (w, h, body, out) => { const f = __dirname + '/_brand.html'; fs.writeFileSync(f, `<!doctype html><meta charset=utf-8><style>${css}</style><body>${body}`); const p = await b.newPage({ viewport: { width: w, height: h } }); await p.goto('file://' + f); await p.evaluate(() => Promise.all([document.fonts.load('80px Anton', 'aİğ?4'), document.fonts.load('700 40px Inter', 'aışğ')]).then(() => document.fonts.ready)); await p.screenshot({ path: `${root}/kanal/${out}` }); fs.unlinkSync(f); };
+  await make(800, 800, `<div style="width:800px;height:800px;background:#12294f">${mark(800)}</div>`, 'profil.png');
+  await make(2560, 1440, `<img src="${globe}" style="position:absolute;left:1290px;top:-610px;width:2320px;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%)"><div style="position:absolute;inset:0;background:linear-gradient(90deg,#03050a 40%,#03050acc 58%,#03050a00 82%)"></div>
+   <div style="position:absolute;left:540px;top:556px;color:#fff8ea"><div style="font:184px/1.15 Anton;white-space:nowrap">Dört İpucu</div><div style="font:700 44px/1.3 Inter;margin-top:14px;white-space:nowrap">Dört ipucu, beş saniye, tek soru: <span style="color:#ffd27a">Ben kimim?</span></div>
+   <div style="display:flex;gap:16px;margin-top:30px">${[0, 1, 2, 3].map(i => `<div style="width:120px;height:14px;background:${i == 3 ? '#e8743b' : '#ffd27a'}"></div>`).join('')}</div></div>`, 'kapak.png');
+  await b.close();
+})();
