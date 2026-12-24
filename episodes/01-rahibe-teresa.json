@@ -1,6 +1,5 @@
 {
  "id": "01-rahibe-teresa",
- "key": 57,
  "palette": {
   "panel": "#12294f",
   "ink": "#fff8ea",
@@ -28,8 +27,7 @@
     },
     "cap": ""
    }
-  ],
-  "say": "Beni tanıyorsun. Kaçıncı ipucunda bileceksin?"
+  ]
  },
  "clues": [
   {
@@ -72,8 +70,7 @@
        ],
        "w": 1.1
       }
-     ],
-     "say": "Bin dokuz yüz on yılında, Üsküp'te doğdum."
+     ]
     },
     {
      "tr": "Ailem bana Agnes adını verdi.",
@@ -87,8 +84,7 @@
         0.65
        ]
       }
-     ],
-     "say": "Ailem bana, Agnes adını verdi."
+     ]
     }
    ]
   },
@@ -140,8 +136,7 @@
        },
        "cap": "Üsküp'ten Dublin'e, 1928"
       }
-     ],
-     "say": "On sekiz yaşında evimden ayrıldım."
+     ]
     },
     {
      "tr": "Hindistan'a gidip öğretmen oldum.",
@@ -189,8 +184,7 @@
        ],
        "w": 1
       }
-     ],
-     "say": "Hindistan'a gidip öğretmen oldum."
+     ]
     }
    ]
   },
@@ -208,8 +202,7 @@
         0.6
        ]
       }
-     ],
-     "say": "Sonra okulu bırakıp, yoksulların yanına gittim."
+     ]
     },
     {
      "tr": "1950'de Kalküta'da onlar için bir topluluk kurdum.",
@@ -223,8 +216,7 @@
         0.6
        ]
       }
-     ],
-     "say": "Bin dokuz yüz ellide, Kalküta'da onlar için bir topluluk kurdum."
+     ]
     }
    ]
   },
@@ -238,8 +230,7 @@
        "photo": "medal",
        "cap": "Nobel Barış Ödülü madalyası (1933 tarihli örnek)"
       }
-     ],
-     "say": "Bin dokuz yüz yetmiş dokuzda, Nobel Barış Ödülü'nü aldım."
+     ]
     },
     {
      "tr": "Beni mavi çizgili beyaz sarimle hatırlarsın.",
@@ -253,16 +244,14 @@
         1.1
        ]
       }
-     ],
-     "say": "Beni, mavi çizgili beyaz sarimle hatırlarsın."
+     ]
     }
    ]
   }
  ],
  "ask": {
   "tr": "Ben kimim?",
-  "en": "Who am I?",
-  "say": "Ben kimim?"
+  "en": "Who am I?"
  },
  "reveal": {
   "name": "Rahibe Teresa",
@@ -278,8 +267,7 @@
     ],
     "y": 0.2
    }
-  ],
-  "say": "Ben, Rahibe Teresa'yım."
+  ]
  },
  "outro": {
   "tr": "Kaçıncı ipucunda bildin? Yorumlara yaz.",
@@ -293,8 +281,7 @@
      0.6
     ]
    }
-  ],
-  "say": "Kaçıncı ipucunda bildin? Yorumlara yaz."
+  ]
  },
  "photos": {
   "bridge": {
@@ -367,5 +354,6 @@
    "credit": "Foto: Bernard Gagnon, CC BY-SA 4.0",
    "url": "https://commons.wikimedia.org/wiki/File:Nirmal_Hriday%2C_Calcutta.jpg"
   }
- }
+ },
+ "music": "umut"
 }

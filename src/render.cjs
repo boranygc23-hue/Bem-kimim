@@ -19,7 +19,7 @@ async function open(scale) {
   for (const l of ['tr', 'en']) fs.writeFileSync(`${out}/${id}.${l}.srt`, tl.cues.map((c, i) => `${i + 1}\n${ts(c.start)} --> ${ts(c.end)}\n${c[l]}\n`).join('\n'));
   const used = [...new Set(tl.visuals.map(v => v.photo).filter(Boolean))];
   fs.writeFileSync(`${out}/${id}.kaynaklar.txt`, 'Görsel kaynakları / Image credits (kırpıldı ve boyutlandırıldı / cropped and resized)\n\n' + used.map(k => `- ${ep.photos[k].credit}\n  ${ep.photos[k].url}`).join('\n') + '\n- Uydu haritası / Satellite map: NASA Visible Earth\n  https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg\n- Kıyı çizgileri / Coastlines: Natural Earth\n');
-  fs.writeFileSync(`${tmp}/tl.json`, JSON.stringify(tl)); execFileSync('python3', [`${__dirname}/audio.py`, `${tmp}/tl.json`, String(ep.key), `${tmp}/a.wav`, ...(fs.existsSync(`${root}/voice/${id}`) ? [`${root}/voice/${id}`] : [])]);
+  fs.writeFileSync(`${tmp}/tl.json`, JSON.stringify(tl)); execFileSync('python3', [`${__dirname}/audio.py`, `${tmp}/tl.json`, ep.music, `${tmp}/a.wav`]);
   const total = Math.round(tl.duration * FPS), cut = i => Math.round(total * i / WORKERS); let done = 0;
   await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
     const [b, p] = await open(2);

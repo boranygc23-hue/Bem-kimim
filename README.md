@@ -1,7 +1,7 @@
 # Ben Kimim?
 
 1930 sonrasının tanınmış kişilerini ipuçlarıyla anlatan kısa video serisi.
-Çıktı: 4K dikey (2160×3840), 30 fps, 53 saniye, Türkçe metin + İngilizce altyazı, özgün müzik ve Türkçe seslendirme (`voice/`, `src/voice.py`).
+Çıktı: 4K dikey (2160×3840), 30 fps, 53 saniye, Türkçe metin + İngilizce altyazı, özgün müzik.
 
     node src/render.cjs 01-rahibe-teresa            # output/ içine MP4 ve TR/EN SRT
     node src/render.cjs 01-rahibe-teresa --stills   # hızlı önizleme kareleri
@@ -15,7 +15,7 @@ Birebir o olaya ait olmayan kareler altyazıda "temsilî" ya da "bugün" diye be
 Yayınlarken `output/<bölüm>.kaynaklar.txt` içeriği video açıklamasına eklenir (CC lisansları bunu ister).
 CC BY-SA kareler içerdiği için videonun da CC BY-SA koşullarına uyması gerekebilir.
 
-Gerekenler: Node + Playwright (Chromium), ffmpeg, Python + numpy.
+Gerekenler: Node + Playwright (Chromium), ffmpeg, Python + numpy, fluidsynth + fluid-soundfont-gm.
 Yazı tipleri: Anton ve Inter (SIL Open Font License).
 
 Bilgi kaynakları: nobelprize.org (Teresa); planetary.org/space-missions/vostok-1 ve Wikipedia (Gagarin).
