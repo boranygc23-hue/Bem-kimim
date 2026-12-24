@@ -1,22 +1,403 @@
 {
-  "id": "02-yuri-gagarin", "key": 52,
-  "palette": {"panel": "#7d1d1a", "ink": "#fff4df", "sub": "#ffcf6b", "accent": "#17324a"},
-  "hook": {"tr": "Beni tanıyorsun. Kaçıncı ipucunda bileceksin?", "en": "You know me. How many clues will you need?"},
-  "clues": [
-    {"scene": "village", "beats": [
-      {"tr": "1934'te küçük bir köyde doğdum.", "en": "I was born in a small village in 1934."},
-      {"tr": "Köyümün adı Kluşino'ydu.", "en": "My village was called Klushino."}]},
-    {"scene": "foundry", "beats": [
-      {"tr": "16 yaşında bir çelik fabrikasına girdim.", "en": "At 16 I started work at a steel plant."},
-      {"tr": "Orada dökümcü çırağıydım.", "en": "I was an apprentice foundryman there."}]},
-    {"scene": "jet", "beats": [
-      {"tr": "Ama benim gözüm hep gökyüzündeydi.", "en": "But my eyes were always on the sky."},
-      {"tr": "Uçmayı öğrendim ve askeri pilot oldum.", "en": "I learned to fly and became a military pilot."}]},
-    {"scene": "orbit", "beats": [
-      {"tr": "12 Nisan 1961'de 108 dakikalık bir uçuş yaptım.", "en": "On 12 April 1961 I made a 108-minute flight."},
-      {"tr": "O gün Dünya'ya uzaydan bakan ilk insan oldum.", "en": "That day I became the first human to see Earth from space."}]}
-  ],
-  "ask": {"tr": "Ben kimim?", "en": "Who am I?"},
-  "reveal": {"scene": "gagarin", "name": "Yuri Gagarin", "nameEn": "First human in space", "years": "1934 – 1968"},
-  "outro": {"tr": "Kaçıncı ipucunda bildin? Yorumlara yaz.", "en": "Which clue gave it away? Tell us in the comments."}
+ "id": "02-yuri-gagarin",
+ "key": 52,
+ "palette": {
+  "panel": "#7d1d1a",
+  "ink": "#fff4df",
+  "sub": "#ffcf6b",
+  "accent": "#17324a"
+ },
+ "hook": {
+  "tr": "Beni tanıyorsun. Kaçıncı ipucunda bileceksin?",
+  "en": "You know me. How many clues will you need?",
+  "visuals": [
+   {
+    "map": {
+     "view": [
+      [
+       95,
+       20,
+       430
+      ],
+      [
+       35,
+       55,
+       1500
+      ]
+     ]
+    },
+    "cap": ""
+   }
+  ]
+ },
+ "clues": [
+  {
+   "beats": [
+    {
+     "tr": "1934'te küçük bir köyde doğdum.",
+     "en": "I was born in a small village in 1934.",
+     "visuals": [
+      {
+       "map": {
+        "view": [
+         [
+          35,
+          55.6,
+          1500
+         ],
+         [
+          35,
+          55.6,
+          4200
+         ]
+        ],
+        "pins": [
+         [
+          "Kluşino",
+          0.3,
+          "r"
+         ]
+        ]
+       },
+       "cap": "Kluşino, Smolensk bölgesi",
+       "w": 1
+      },
+      {
+       "photo": "house",
+       "cap": "Ailesinin evi, Kluşino (bugün müze)",
+       "pan": [
+        0.1,
+        0.45
+       ],
+       "w": 1.1
+      }
+     ]
+    },
+    {
+     "tr": "Köyümün adı Kluşino'ydu.",
+     "en": "My village was called Klushino.",
+     "visuals": [
+      {
+       "photo": "street",
+       "cap": "Kluşino (bugün)",
+       "pan": [
+        0.4,
+        0.6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "tr": "16 yaşında bir çelik fabrikasına girdim.",
+     "en": "At 16 I started work at a steel plant.",
+     "visuals": [
+      {
+       "map": {
+        "view": [
+         [
+          36.4,
+          55.7,
+          3000
+         ],
+         [
+          36.5,
+          55.7,
+          5200
+         ]
+        ],
+        "route": "Kluşino>Lyubertsi",
+        "pins": [
+         [
+          "Kluşino",
+          0,
+          "u"
+         ],
+         [
+          "Lyubertsi",
+          1.4,
+          "d"
+         ]
+        ],
+        "delay": 0.2,
+        "draw": 1.2
+       },
+       "cap": "Kluşino'dan Lyubertsi'ye",
+       "w": 1
+      },
+      {
+       "photo": "steel",
+       "cap": "Magnitogorsk çelik işçileri (temsilî)",
+       "w": 1.1
+      }
+     ]
+    },
+    {
+     "tr": "Orada dökümcü çırağıydım.",
+     "en": "I was an apprentice foundryman there.",
+     "visuals": [
+      {
+       "photo": "pour",
+       "cap": "Kramatorsk çelik fabrikası, 1968 (temsilî)",
+       "zoom": [
+        1,
+        1.12
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "tr": "Ama benim gözüm hep gökyüzündeydi.",
+     "en": "But my eyes were always on the sky.",
+     "visuals": [
+      {
+       "photo": "patrol",
+       "cap": "MiG-15UTI",
+       "zoom": [
+        1,
+        1.12
+       ]
+      }
+     ]
+    },
+    {
+     "tr": "Uçmayı öğrendim ve askeri pilot oldum.",
+     "en": "I learned to fly and became a military pilot.",
+     "visuals": [
+      {
+       "map": {
+        "view": [
+         [
+          44,
+          54,
+          2600
+         ],
+         [
+          46.5,
+          53.5,
+          2900
+         ]
+        ],
+        "route": "Lyubertsi>Saratov>Orenburg",
+        "pins": [
+         [
+          "Lyubertsi",
+          0,
+          "u"
+         ],
+         [
+          "Saratov",
+          1,
+          "d"
+         ],
+         [
+          "Orenburg",
+          1.9,
+          "u"
+         ]
+        ],
+        "delay": 0.2,
+        "draw": 1.7
+       },
+       "cap": "Lyubertsi, Saratov, Orenburg",
+       "w": 1.2
+      },
+      {
+       "photo": "mig",
+       "cap": "MiG-15UTI eğitim uçağı",
+       "pan": [
+        0.12,
+        0.4
+       ],
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "tr": "12 Nisan 1961'de 108 dakikalık bir uçuş yaptım.",
+     "en": "On 12 April 1961 I made a 108-minute flight.",
+     "visuals": [
+      {
+       "map": {
+        "view": [
+         [
+          75,
+          48,
+          470
+         ],
+         [
+          405,
+          20,
+          470
+         ]
+        ],
+        "route": "orbit",
+        "pins": [
+         [
+          "Baykonur",
+          0,
+          "d"
+         ],
+         [
+          "İniş: Engels yakını",
+          4.0,
+          "u"
+         ]
+        ],
+        "delay": 0.1,
+        "draw": 3.9
+       },
+       "cap": "Baykonur'dan kalkış, Dünya çevresinde bir tur"
+      }
+     ]
+    },
+    {
+     "tr": "O gün Dünya'ya uzaydan bakan ilk insan oldum.",
+     "en": "That day I became the first human to see Earth from space.",
+     "visuals": [
+      {
+       "photo": "earth",
+       "cap": "Uzay İstasyonu'ndan Dünya",
+       "zoom": [
+        1.02,
+        1.12
+       ],
+       "y": 0.05,
+       "w": 1.3
+      },
+      {
+       "photo": "capsule",
+       "cap": "Uçuştan dönen gerçek kapsül",
+       "zoom": [
+        1.12,
+        1.02
+       ],
+       "w": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ask": {
+  "tr": "Ben kimim?",
+  "en": "Who am I?"
+ },
+ "reveal": {
+  "name": "Yuri Gagarin",
+  "nameEn": "First human in space",
+  "years": "1934 – 1968",
+  "visuals": [
+   {
+    "photo": "reveal",
+    "cap": "12 Nisan 1961",
+    "zoom": [
+     1,
+     1.08
+    ],
+    "y": 0.3
+   }
+  ]
+ },
+ "outro": {
+  "tr": "Kaçıncı ipucunda bildin? Yorumlara yaz.",
+  "en": "Which clue gave it away? Tell us in the comments.",
+  "visuals": [
+   {
+    "photo": "before",
+    "cap": "Kalkıştan hemen önce, 12 Nisan 1961",
+    "pan": [
+     0.35,
+     0.6
+    ]
+   }
+  ]
+ },
+ "photos": {
+  "house": {
+   "raw": "g_house",
+   "box": [
+    0,
+    0.04,
+    1,
+    0.97
+   ],
+   "credit": "Foto: Kastey, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Yuri_Gagarin_parents_Home.jpg"
+  },
+  "street": {
+   "raw": "g_street",
+   "credit": "Foto: Kastey, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Street_in_Klushino.jpg"
+  },
+  "steel": {
+   "raw": "g_steel",
+   "credit": "Foto: İvan Şagin / RIA Novosti, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:RIAN_archive_699417_Magnitogorsk_Metallurgical_Combine.jpg"
+  },
+  "pour": {
+   "raw": "g_steel2",
+   "credit": "Foto: Yuri İvanov / RIA Novosti, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:RIAN_archive_35522_Teeming_operation_in_the_blast_furnace_plant_of_the_Kuibyshev_Steel_Works_in_Kramatorsk.jpg"
+  },
+  "patrol": {
+   "raw": "g_mig1",
+   "box": [
+    0.1,
+    0.12,
+    0.7,
+    0.8
+   ],
+   "credit": "Foto: Tadekptaku, CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mig15UTI-_patrol.jpg"
+  },
+  "mig": {
+   "raw": "g_mig3",
+   "credit": "Foto: Airwolfhound, CC BY-SA 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Mig_15_-_Duxford_%2830045911597%29.jpg"
+  },
+  "earth": {
+   "raw": "g_earth",
+   "credit": "Foto: NASA",
+   "url": "https://images.nasa.gov/details/iss034e048455"
+  },
+  "capsule": {
+   "raw": "g_landed",
+   "box": [
+    0,
+    0.07,
+    1,
+    0.63
+   ],
+   "credit": "Foto: Errabee, CC BY-SA 2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Vostok_1_after_landing.jpg"
+  },
+  "reveal": {
+   "raw": "g_cosmo",
+   "box": [
+    0.1,
+    0,
+    0.85,
+    1
+   ],
+   "credit": "Foto: TASS, CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD.jpg"
+  },
+  "before": {
+   "raw": "g_before",
+   "credit": "Foto: Rusya Savunma Bakanlığı / RIA Novosti, CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4_%D0%BF%D0%BE%D0%BB%D1%91%D1%82%D0%BE%D0%BC.jpg"
+  }
+ }
 }

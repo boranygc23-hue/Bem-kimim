@@ -4,20 +4,21 @@ const { buildTimeline } = require('./timeline.js');
 const root = path.join(__dirname, '..'), id = process.argv[2], stills = process.argv.includes('--stills');
 const ep = JSON.parse(fs.readFileSync(`${root}/episodes/${id}.json`)), tl = buildTimeline(ep), FPS = 30, WORKERS = 4;
 const out = `${root}/output`, tmp = `${out}/tmp-${id}`; fs.mkdirSync(tmp, { recursive: true });
-const photo = ep.photo ? 'data:image/jpeg;base64,' + fs.readFileSync(`${root}/${ep.photo.file}`).toString('base64') : null;
 const ts = s => new Date(Math.round(s * 1000)).toISOString().slice(11, 23).replace('.', ',');
 async function open(scale) {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: scale });
   p.on('pageerror', e => { console.error(e); process.exit(1); });
-  await p.goto('file://' + __dirname + '/template.html'); await p.evaluate(([e, f]) => init(e, f), [ep, photo]); return [b, p];
+  await p.goto('file://' + __dirname + '/template.html'); await p.evaluate(e => init(e), ep); return [b, p];
 }
 (async () => {
   if (stills) {
     const [b, p] = await open(1); let i = 0;
-    for (const c of tl.cues) { await p.evaluate(t => render(t), c.start + 3); await p.screenshot({ path: `${tmp}/still-${String(i++).padStart(2, '0')}.png` }); }
+    for (const c of [...tl.visuals, tl.shots.find(s => s.type === 'countdown')]) { await p.evaluate(t => render(t), c.end - .25); await p.screenshot({ path: `${tmp}/still-${String(i++).padStart(2, '0')}.png` }); }
     return b.close();
   }
   for (const l of ['tr', 'en']) fs.writeFileSync(`${out}/${id}.${l}.srt`, tl.cues.map((c, i) => `${i + 1}\n${ts(c.start)} --> ${ts(c.end)}\n${c[l]}\n`).join('\n'));
+  const used = [...new Set(tl.visuals.map(v => v.photo).filter(Boolean))];
+  fs.writeFileSync(`${out}/${id}.kaynaklar.txt`, 'Görsel kaynakları / Image credits (kırpıldı ve boyutlandırıldı / cropped and resized)\n\n' + used.map(k => `- ${ep.photos[k].credit}\n  ${ep.photos[k].url}`).join('\n') + '\n- Uydu haritası / Satellite map: NASA Visible Earth\n  https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg\n- Kıyı çizgileri / Coastlines: Natural Earth\n');
   fs.writeFileSync(`${tmp}/tl.json`, JSON.stringify(tl)); execFileSync('python3', [`${__dirname}/audio.py`, `${tmp}/tl.json`, String(ep.key), `${tmp}/a.wav`]);
   const total = Math.round(tl.duration * FPS), cut = i => Math.round(total * i / WORKERS); let done = 0;
   await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {

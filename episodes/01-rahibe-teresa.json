@@ -1,22 +1,359 @@
 {
-  "id": "01-rahibe-teresa", "key": 57,
-  "palette": {"panel": "#12294f", "ink": "#fff8ea", "sub": "#ffd27a", "accent": "#e8743b"},
-  "hook": {"tr": "Beni tanıyorsun. Kaçıncı ipucunda bileceksin?", "en": "You know me. How many clues will you need?"},
-  "clues": [
-    {"scene": "bridge", "beats": [
-      {"tr": "1910'da Üsküp'te doğdum.", "en": "I was born in Skopje in 1910."},
-      {"tr": "Ailem bana Agnes adını verdi.", "en": "My family named me Agnes."}]},
-    {"scene": "ship", "beats": [
-      {"tr": "18 yaşında evimden ayrıldım.", "en": "I left home when I was 18."},
-      {"tr": "Hindistan'a gidip öğretmen oldum.", "en": "I went to India and became a teacher."}]},
-    {"scene": "street", "beats": [
-      {"tr": "Sonra okulu bırakıp yoksulların yanına gittim.", "en": "Then I left the school to live among the poor."},
-      {"tr": "1950'de Kalküta'da onlar için bir topluluk kurdum.", "en": "In 1950 I founded a community for them in Calcutta."}]},
-    {"scene": "sari", "beats": [
-      {"tr": "1979'da Nobel Barış Ödülü'nü aldım.", "en": "I received the Nobel Peace Prize in 1979."},
-      {"tr": "Beni mavi çizgili beyaz sarimle hatırlarsın.", "en": "You remember me in my white sari with blue stripes."}]}
-  ],
-  "ask": {"tr": "Ben kimim?", "en": "Who am I?"},
-  "reveal": {"scene": "teresa", "name": "Rahibe Teresa", "nameEn": "Mother Teresa", "years": "1910 – 1997"},
-  "outro": {"tr": "Kaçıncı ipucunda bildin? Yorumlara yaz.", "en": "Which clue gave it away? Tell us in the comments."}
+ "id": "01-rahibe-teresa",
+ "key": 57,
+ "palette": {
+  "panel": "#12294f",
+  "ink": "#fff8ea",
+  "sub": "#ffd27a",
+  "accent": "#e8743b"
+ },
+ "hook": {
+  "tr": "Beni tanıyorsun. Kaçıncı ipucunda bileceksin?",
+  "en": "You know me. How many clues will you need?",
+  "visuals": [
+   {
+    "map": {
+     "view": [
+      [
+       75,
+       15,
+       430
+      ],
+      [
+       21.4,
+       42,
+       1500
+      ]
+     ]
+    },
+    "cap": ""
+   }
+  ]
+ },
+ "clues": [
+  {
+   "beats": [
+    {
+     "tr": "1910'da Üsküp'te doğdum.",
+     "en": "I was born in Skopje in 1910.",
+     "visuals": [
+      {
+       "map": {
+        "view": [
+         [
+          21.4,
+          42,
+          1500
+         ],
+         [
+          21.4,
+          42,
+          4200
+         ]
+        ],
+        "pins": [
+         [
+          "Üsküp",
+          0.3,
+          "r"
+         ]
+        ]
+       },
+       "cap": "Üsküp",
+       "w": 1
+      },
+      {
+       "photo": "bridge",
+       "cap": "Taş Köprü, Üsküp, 1915",
+       "pan": [
+        0.75,
+        0.35
+       ],
+       "w": 1.1
+      }
+     ]
+    },
+    {
+     "tr": "Ailem bana Agnes adını verdi.",
+     "en": "My family named me Agnes.",
+     "visuals": [
+      {
+       "photo": "street",
+       "cap": "Üsküp'te bir sokak, 1916-1918",
+       "pan": [
+        0.3,
+        0.65
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "tr": "18 yaşında evimden ayrıldım.",
+     "en": "I left home when I was 18.",
+     "visuals": [
+      {
+       "map": {
+        "view": [
+         [
+          14,
+          45,
+          2300
+         ],
+         [
+          7,
+          48,
+          2000
+         ]
+        ],
+        "route": "Üsküp>Zagreb>Paris>Londra>Dublin",
+        "pins": [
+         [
+          "Üsküp",
+          0,
+          "d"
+         ],
+         [
+          "Zagreb",
+          1,
+          "r"
+         ],
+         [
+          "Paris",
+          2,
+          "d"
+         ],
+         [
+          "Dublin",
+          3.2,
+          "u"
+         ]
+        ],
+        "delay": 0.3,
+        "draw": 3
+       },
+       "cap": "Üsküp'ten Dublin'e, 1928"
+      }
+     ]
+    },
+    {
+     "tr": "Hindistan'a gidip öğretmen oldum.",
+     "en": "I went to India and became a teacher.",
+     "visuals": [
+      {
+       "map": {
+        "view": [
+         [
+          15,
+          38,
+          1000
+         ],
+         [
+          60,
+          22,
+          840
+         ]
+        ],
+        "route": "sea",
+        "pins": [
+         [
+          "Dublin",
+          0,
+          "r"
+         ],
+         [
+          "Kalküta",
+          2,
+          "u"
+         ]
+        ],
+        "delay": 0.15,
+        "draw": 1.85
+       },
+       "cap": "Dublin'den Kalküta'ya (yaklaşık deniz yolu)",
+       "w": 1.2
+      },
+      {
+       "photo": "darj",
+       "cap": "Loreto Manastırı, Darjeeling (bugün)",
+       "pan": [
+        0.55,
+        0.8
+       ],
+       "w": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "tr": "Sonra okulu bırakıp yoksulların yanına gittim.",
+     "en": "Then I left the school to live among the poor.",
+     "visuals": [
+      {
+       "photo": "coach",
+       "cap": "Kalküta, Nakhoda Camii'nden",
+       "pan": [
+        0.3,
+        0.6
+       ]
+      }
+     ]
+    },
+    {
+     "tr": "1950'de Kalküta'da onlar için bir topluluk kurdum.",
+     "en": "In 1950 I founded a community for them in Calcutta.",
+     "visuals": [
+      {
+       "photo": "alley",
+       "cap": "Kalküta, 1986",
+       "pan": [
+        0.35,
+        0.6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beats": [
+    {
+     "tr": "1979'da Nobel Barış Ödülü'nü aldım.",
+     "en": "I received the Nobel Peace Prize in 1979.",
+     "visuals": [
+      {
+       "photo": "medal",
+       "cap": "Nobel Barış Ödülü madalyası (1933 tarihli örnek)"
+      }
+     ]
+    },
+    {
+     "tr": "Beni mavi çizgili beyaz sarimle hatırlarsın.",
+     "en": "You remember me in my white sari with blue stripes.",
+     "visuals": [
+      {
+       "photo": "sari",
+       "cap": "Freiburg, Almanya, 1978",
+       "zoom": [
+        1.0,
+        1.1
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "ask": {
+  "tr": "Ben kimim?",
+  "en": "Who am I?"
+ },
+ "reveal": {
+  "name": "Rahibe Teresa",
+  "nameEn": "Mother Teresa",
+  "years": "1910 – 1997",
+  "visuals": [
+   {
+    "photo": "reveal",
+    "cap": "Beyaz Saray, 1985",
+    "zoom": [
+     1,
+     1.08
+    ],
+    "y": 0.2
+   }
+  ]
+ },
+ "outro": {
+  "tr": "Kaçıncı ipucunda bildin? Yorumlara yaz.",
+  "en": "Which clue gave it away? Tell us in the comments.",
+  "visuals": [
+   {
+    "photo": "nirmal",
+    "cap": "Kurduğu bakımevi Nirmal Hriday, Kalküta",
+    "pan": [
+     0.35,
+     0.6
+    ]
+   }
+  ]
+ },
+ "photos": {
+  "bridge": {
+   "raw": "t_bw1",
+   "credit": "Foto: Fortepan / Németh Tamás, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:K%C5%91h%C3%ADd_a_Vardar_foly%C3%B3n._Fortepan_59084.jpg"
+  },
+  "street": {
+   "raw": "t_street",
+   "box": [
+    0.04,
+    0.05,
+    0.95,
+    0.9
+   ],
+   "credit": "Kartpostal, kamu malı",
+   "url": "https://commons.wikimedia.org/wiki/File:Skopje_Street_WWI_German_Postcard.JPG"
+  },
+  "darj": {
+   "raw": "t_darj",
+   "credit": "Foto: Shahnoor Habib Munmun, CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Loreto_Convent_Darjeeling_West_Bengal_India.JPG"
+  },
+  "coach": {
+   "raw": "t_mosque",
+   "credit": "Foto: Frank Bond, kamu malı",
+   "url": "https://commons.wikimedia.org/wiki/File:From_the_Top_of_Nakhoda_Mosque_%28BOND_0108%29.jpeg"
+  },
+  "alley": {
+   "raw": "t_slum3",
+   "credit": "Foto: Pál Baross, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Calcutta-slums-1986-IHS-40-02-Alley.jpeg"
+  },
+  "medal": {
+   "raw": "t_medal2",
+   "fit": "contain",
+   "credit": "Foto: Anubis3, CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:1933_Nobel_Peace_Prize_awarded_to_Norman_Angell.JPG"
+  },
+  "sari": {
+   "raw": "t_freiburg",
+   "box": [
+    0.19,
+    0.33,
+    0.83,
+    0.8
+   ],
+   "credit": "Foto: Willy Pragher / Staatsarchiv Freiburg, CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Freiburg-_Mutter_Teresa_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._111744c.jpeg"
+  },
+  "reveal": {
+   "raw": "t_oval",
+   "box": [
+    0.425,
+    0.2,
+    0.735,
+    0.74
+   ],
+   "credit": "Foto: Beyaz Saray Fotoğraf Ofisi, kamu malı",
+   "url": "https://commons.wikimedia.org/wiki/File:Meeting_with_Mother_Teresa_of_Calcutta_with_Sister_Priscilla_in_Oval_Office_-_DPLA_-_8eecb8f96742ffa50f67ef956b8f2e35.jpg"
+  },
+  "nirmal": {
+   "raw": "t_nirmal",
+   "box": [
+    0.3,
+    0.08,
+    0.85,
+    0.78
+   ],
+   "credit": "Foto: Bernard Gagnon, CC BY-SA 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Nirmal_Hriday%2C_Calcutta.jpg"
+  }
+ }
 }
