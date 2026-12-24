@@ -83,7 +83,8 @@ L = int(2.4 * SR); k = np.arange(L) / SR; m = N + L; ir = rng.standard_normal((L
 f = np.fft.rfft(ir, m, axis=0); fr = np.fft.rfftfreq(m, 1 / SR); f *= (1 / (1 + (fr / 3200) ** 2) * (fr > 160))[:, None]
 wet = np.fft.irfft(np.fft.rfft(x, m, axis=0) * f, m, axis=0)[:N]; x = x + wet * (.32 * np.sqrt((x ** 2).mean()) / np.sqrt((wet ** 2).mean()))
 # seviye dengeleme: kısık giriş telefonda da duyulsun, yükseliş korunsun
-w = int(2 * SR); e = np.cumsum(np.pad((x ** 2).mean(1), (w, w), mode="edge")); e = np.sqrt((e[w + w // 2:][:N] - e[w // 2:][:N]) / w); x *= ((np.median(e) / np.maximum(e, .15 * np.median(e))) ** .6)[:, None]
+w = int(2 * SR); e = np.cumsum(np.pad((x ** 2).mean(1), (w, w), mode="edge")); e = np.sqrt((e[w + w // 2:][:N] - e[w // 2:][:N]) / w); x *= ((np.median(e) / np.maximum(e, .15 * np.median(e))) ** .5)[:, None]
+x[int(RV * SR):] *= 1.25
 x[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR))[:, None]; q = int(1.6 * SR); x[-q:] *= np.cos(np.linspace(0, np.pi / 2, q))[:, None]
-x *= .85 / np.abs(x).max()
+x *= .125 / np.sqrt((x ** 2).mean()); h = np.abs(x) > .5; x[h] = np.sign(x[h]) * (.5 + .33 * np.tanh((np.abs(x[h]) - .5) / .33))   # yumuşak tepe sınırı
 with wave.open(out, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype("<i2").tobytes())

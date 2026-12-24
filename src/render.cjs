@@ -34,6 +34,6 @@ async function open(scale) {
     ff.stdin.end(); await end; await b.close();
   }));
   fs.writeFileSync(`${tmp}/list.txt`, Array.from({ length: WORKERS }, (_, w) => `file '${w}.mp4'`).join('\n'));
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-i', `${tmp}/list.txt`, '-i', `${tmp}/a.wav`, '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', `${out}/${id}.mp4`]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-i', `${tmp}/list.txt`, '-i', `${tmp}/a.wav`, '-c:v', 'copy', '-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', `${out}/${id}.mp4`]);
   fs.rmSync(tmp, { recursive: true }); console.log('tamam', `${out}/${id}.mp4`);
 })().catch(e => { console.error(e); process.exit(1); });
