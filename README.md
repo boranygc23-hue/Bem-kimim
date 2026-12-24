@@ -1,7 +1,7 @@
 # Ben Kimim?
 
 1930 sonrasının tanınmış kişilerini ipuçlarıyla anlatan kısa video serisi.
-Çıktı: 4K dikey (2160×3840), 30 fps, 53 saniye, Türkçe metin + İngilizce altyazı, özgün müzik.
+Çıktı: 4K dikey (2160×3840), 30 fps, 53 saniye, Türkçe metin + İngilizce altyazı, özgün müzik ve Türkçe seslendirme (`voice/`, `src/voice.py`).
 
     node src/render.cjs 01-rahibe-teresa            # output/ içine MP4 ve TR/EN SRT
     node src/render.cjs 01-rahibe-teresa --stills   # hızlı önizleme kareleri

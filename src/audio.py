@@ -1,4 +1,4 @@
-"""Özgün, telifsiz müzik ve efektler. Kullanım: audio.py timeline.json key out.wav"""
+"""Özgün, telifsiz müzik ve efektler. Kullanım: audio.py timeline.json key out.wav [seslendirme klasörü]"""
 import json, sys, wave
 import numpy as np
 tl = json.load(open(sys.argv[1])); key = int(sys.argv[2]); SR = 48000
@@ -43,5 +43,12 @@ wet = np.zeros_like(out)
 for dl, g in ((.11,.28),(.19,.2),(.31,.13),(.47,.08)): n=int(dl*SR); wet[n:] += out[:-n, ::-1]*g
 out += wet; out[-int(1.2*SR):] *= np.linspace(1, 0, int(1.2*SR))[:, None]
 out = np.tanh(out*1.3); out *= .8/np.abs(out).max()
+if len(sys.argv) > 4:                              # seslendirme: müzik konuşma altında kısılır
+    vo = np.zeros(N); duck = np.ones(N)
+    for i, c in enumerate(tl["cues"]):
+        with wave.open(f"{sys.argv[4]}/{i:02d}.wav") as w: v = np.frombuffer(w.readframes(-1), "<i2")/32768
+        s = int((c["start"]+.25)*SR); v = v[:N-s]; vo[s:s+len(v)] += v; duck[max(0, s-4800):s+len(v)+4800] = .3
+    k = int(.18*SR); cs = np.cumsum(np.pad(duck, (k//2+1, k-k//2-1), mode="edge")); duck = np.append((cs[k:]-cs[:-k])/k, duck[-1])[:N]
+    out = out*.5*duck[:, None] + 1.5*vo[:, None]; out *= .89/np.abs(out).max()
 with wave.open(sys.argv[3], "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype("<i2").tobytes())

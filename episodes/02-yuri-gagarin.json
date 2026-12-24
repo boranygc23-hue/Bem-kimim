@@ -28,7 +28,8 @@
     },
     "cap": ""
    }
-  ]
+  ],
+  "say": "Beni tanıyorsun. Kaçıncı ipucunda bileceksin?"
  },
  "clues": [
   {
@@ -71,7 +72,8 @@
        ],
        "w": 1.1
       }
-     ]
+     ],
+     "say": "Bin dokuz yüz otuz dörtte, küçük bir köyde doğdum."
     },
     {
      "tr": "Köyümün adı Kluşino'ydu.",
@@ -85,7 +87,8 @@
         0.6
        ]
       }
-     ]
+     ],
+     "say": "Köyümün adı, Kluşino'ydu."
     }
    ]
   },
@@ -133,7 +136,8 @@
        "cap": "Magnitogorsk çelik işçileri (temsilî)",
        "w": 1.1
       }
-     ]
+     ],
+     "say": "On altı yaşında, bir çelik fabrikasına girdim."
     },
     {
      "tr": "Orada dökümcü çırağıydım.",
@@ -147,7 +151,8 @@
         1.12
        ]
       }
-     ]
+     ],
+     "say": "Orada, dökümcü çırağıydım."
     }
    ]
   },
@@ -165,7 +170,8 @@
         1.12
        ]
       }
-     ]
+     ],
+     "say": "Ama benim gözüm, hep gökyüzündeydi."
     },
     {
      "tr": "Uçmayı öğrendim ve askeri pilot oldum.",
@@ -218,7 +224,8 @@
        ],
        "w": 1
       }
-     ]
+     ],
+     "say": "Uçmayı öğrendim ve askeri pilot oldum."
     }
    ]
   },
@@ -260,7 +267,8 @@
        },
        "cap": "Baykonur'dan kalkış, Dünya çevresinde bir tur"
       }
-     ]
+     ],
+     "say": "Bin dokuz yüz altmış birde, yüz sekiz dakikalık bir uçuş yaptım."
     },
     {
      "tr": "O gün Dünya'ya uzaydan bakan ilk insan oldum.",
@@ -285,14 +293,16 @@
        ],
        "w": 1
       }
-     ]
+     ],
+     "say": "O gün, Dünya'ya uzaydan bakan ilk insan oldum."
     }
    ]
   }
  ],
  "ask": {
   "tr": "Ben kimim?",
-  "en": "Who am I?"
+  "en": "Who am I?",
+  "say": "Ben kimim?"
  },
  "reveal": {
   "name": "Yuri Gagarin",
@@ -308,7 +318,8 @@
     ],
     "y": 0.3
    }
-  ]
+  ],
+  "say": "Ben, Yuri Gagarin'im."
  },
  "outro": {
   "tr": "Kaçıncı ipucunda bildin? Yorumlara yaz.",
@@ -322,7 +333,8 @@
      0.6
     ]
    }
-  ]
+  ],
+  "say": "Kaçıncı ipucunda bildin? Yorumlara yaz."
  },
  "photos": {
   "house": {
