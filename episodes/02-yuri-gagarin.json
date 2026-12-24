@@ -1,0 +1,22 @@
+{
+  "id": "02-yuri-gagarin", "key": 52,
+  "palette": {"panel": "#7d1d1a", "ink": "#fff4df", "sub": "#ffcf6b", "accent": "#17324a"},
+  "hook": {"tr": "Beni tanıyorsun. Kaçıncı ipucunda bileceksin?", "en": "You know me. How many clues will you need?"},
+  "clues": [
+    {"scene": "village", "beats": [
+      {"tr": "1934'te küçük bir köyde doğdum.", "en": "I was born in a small village in 1934."},
+      {"tr": "Köyümün adı Kluşino'ydu.", "en": "My village was called Klushino."}]},
+    {"scene": "foundry", "beats": [
+      {"tr": "16 yaşında bir çelik fabrikasına girdim.", "en": "At 16 I started work at a steel plant."},
+      {"tr": "Orada dökümcü çırağıydım.", "en": "I was an apprentice foundryman there."}]},
+    {"scene": "jet", "beats": [
+      {"tr": "Ama benim gözüm hep gökyüzündeydi.", "en": "But my eyes were always on the sky."},
+      {"tr": "Uçmayı öğrendim ve askeri pilot oldum.", "en": "I learned to fly and became a military pilot."}]},
+    {"scene": "orbit", "beats": [
+      {"tr": "12 Nisan 1961'de 108 dakikalık bir uçuş yaptım.", "en": "On 12 April 1961 I made a 108-minute flight."},
+      {"tr": "O gün Dünya'ya uzaydan bakan ilk insan oldum.", "en": "That day I became the first human to see Earth from space."}]}
+  ],
+  "ask": {"tr": "Ben kimim?", "en": "Who am I?"},
+  "reveal": {"scene": "gagarin", "name": "Yuri Gagarin", "nameEn": "First human in space", "years": "1934 – 1968"},
+  "outro": {"tr": "Kaçıncı ipucunda bildin? Yorumlara yaz.", "en": "Which clue gave it away? Tell us in the comments."}
+}

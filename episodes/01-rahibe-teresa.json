@@ -1,0 +1,22 @@
+{
+  "id": "01-rahibe-teresa", "key": 57,
+  "palette": {"panel": "#12294f", "ink": "#fff8ea", "sub": "#ffd27a", "accent": "#e8743b"},
+  "hook": {"tr": "Beni tanıyorsun. Kaçıncı ipucunda bileceksin?", "en": "You know me. How many clues will you need?"},
+  "clues": [
+    {"scene": "bridge", "beats": [
+      {"tr": "1910'da Üsküp'te doğdum.", "en": "I was born in Skopje in 1910."},
+      {"tr": "Ailem bana Agnes adını verdi.", "en": "My family named me Agnes."}]},
+    {"scene": "ship", "beats": [
+      {"tr": "18 yaşında evimden ayrıldım.", "en": "I left home when I was 18."},
+      {"tr": "Hindistan'a gidip öğretmen oldum.", "en": "I went to India and became a teacher."}]},
+    {"scene": "street", "beats": [
+      {"tr": "Sonra okulu bırakıp yoksulların yanına gittim.", "en": "Then I left the school to live among the poor."},
+      {"tr": "1950'de Kalküta'da onlar için bir topluluk kurdum.", "en": "In 1950 I founded a community for them in Calcutta."}]},
+    {"scene": "sari", "beats": [
+      {"tr": "1979'da Nobel Barış Ödülü'nü aldım.", "en": "I received the Nobel Peace Prize in 1979."},
+      {"tr": "Beni mavi çizgili beyaz sarimle hatırlarsın.", "en": "You remember me in my white sari with blue stripes."}]}
+  ],
+  "ask": {"tr": "Ben kimim?", "en": "Who am I?"},
+  "reveal": {"scene": "teresa", "name": "Rahibe Teresa", "nameEn": "Mother Teresa", "years": "1910 – 1997"},
+  "outro": {"tr": "Kaçıncı ipucunda bildin? Yorumlara yaz.", "en": "Which clue gave it away? Tell us in the comments."}
+}
